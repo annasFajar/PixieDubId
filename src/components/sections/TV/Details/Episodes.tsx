@@ -9,6 +9,7 @@ import Link from "next/link";
 import { memo } from "react";
 import { Episode } from "tmdb-ts/dist/types/tv-episode";
 
+type EpisodeWithPremium = Episode & { is_premium: boolean }
 interface TvShowEpisodesSelectionProps {
   id: number;
   seasonNumber: number;
@@ -21,7 +22,7 @@ interface TvShowEpisodesSelectionProps {
 
 interface EpisodeCardProps {
   id: number;
-  episode: Episode;
+  episode: EpisodeWithPremium;
   order?: number;
   withAnimation?: boolean;
 }
@@ -93,6 +94,8 @@ export const EpisodeListCard: React.FC<EpisodeCardProps> = ({
     ? `/tv/${id}/${episode.season_number}/${episode.episode_number}/player`
     : undefined;
 
+  // console.log(episode)
+
   return (
     <Card
       isPressable={!isNotReleased}
@@ -142,6 +145,16 @@ export const EpisodeListCard: React.FC<EpisodeCardProps> = ({
         >
           {episode.episode_number}
         </Chip>
+          {episode.is_premium && 
+            <Chip
+              size="sm"
+              color="warning"
+              className="absolute top-2 left-2 z-20 min-w-9 text-center  "
+              variant="faded"
+            >
+              premium
+            </Chip>
+          }
       </div>
       <CardBody className="flex space-y-1">
         <p
@@ -170,7 +183,7 @@ const EpisodeGridCard: React.FC<EpisodeCardProps> = ({ episode, id }) => {
   const href = !isNotReleased
     ? `/tv/${id}/${episode.season_number}/${episode.episode_number}/player`
     : undefined;
-
+  console.log(episode)
   return (
     <Card
       isPressable={!isNotReleased}
@@ -215,6 +228,16 @@ const EpisodeGridCard: React.FC<EpisodeCardProps> = ({ episode, id }) => {
           >
             {episode.episode_number}
           </Chip>
+          {episode.is_premium && 
+            <Chip
+              size="sm"
+              color="warning"
+              className="absolute top-2 left-2 z-20 min-w-9 text-center  "
+              variant="faded"
+            >
+              premium
+            </Chip>
+          }
         </div>
       </CardBody>
       <CardFooter className="h-full">

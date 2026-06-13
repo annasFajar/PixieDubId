@@ -17,8 +17,10 @@ import { Calendar, Clock } from "@/utils/icons";
 import Link from "next/link";
 import { SavedMovieDetails } from "@/types/movie";
 
+type SavedMovieDetailsWithPremium = SavedMovieDetails & { is_premium: boolean }
+type MovieDetailsWithPremium = MovieDetails & { is_premium: boolean }
 interface OverviewSectionProps {
-  movie: AppendToResponse<MovieDetails, "videos"[], "movie">;
+  movie: AppendToResponse<MovieDetailsWithPremium, "videos"[], "movie">;
 }
 
 const OverviewSection: React.FC<OverviewSectionProps> = ({ movie }) => {
@@ -26,7 +28,7 @@ const OverviewSection: React.FC<OverviewSectionProps> = ({ movie }) => {
   const posterImage = getImageUrl(movie.poster_path);
   const title = mutateMovieTitle(movie);
   const fullTitle = title;
-  const bookmarkData: SavedMovieDetails = {
+  const bookmarkData: SavedMovieDetailsWithPremium = {
     type: "movie",
     adult: movie.adult,
     backdrop_path: movie.backdrop_path,
@@ -36,6 +38,7 @@ const OverviewSection: React.FC<OverviewSectionProps> = ({ movie }) => {
     title: fullTitle,
     vote_average: movie.vote_average,
     saved_date: new Date().toISOString(),
+    is_premium: movie.is_premium
   };
 
   useDocumentTitle(`${fullTitle} | ${siteConfig.name}`);
@@ -65,6 +68,28 @@ const OverviewSection: React.FC<OverviewSectionProps> = ({ movie }) => {
               >
                 Movie
               </Chip>
+              {movie.is_premium && (
+                <Chip 
+                  // size="sm" 
+                  color="warning" 
+                  variant="faded"                
+                  className="md:text-md text-xs"
+                  classNames={{ content: "font-bold" }}
+                  >
+                  Premium
+                </Chip>
+              )}
+              {movie.is_premium == false && (
+                <Chip 
+                  // size="sm" 
+                  color="success" 
+                  variant="faded"
+                  className="md:text-md text-xs"
+                  classNames={{ content: "font-bold" }}
+                  >
+                  Free
+                </Chip>
+              )}
               {movie.adult && (
                 <Chip color="danger" variant="faded">
                   18+

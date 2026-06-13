@@ -2,8 +2,9 @@ import Carousel from "@/components/ui/wrapper/Carousel";
 import { TV } from "tmdb-ts/dist/types";
 import TvShowPosterCard from "../Cards/Poster";
 
+type TvWithPremium = TV & { is_premium: boolean }
 interface TvShowRelatedListProps {
-  tvs: TV[];
+  tvs: TvWithPremium[];
 }
 
 const TvShowRelatedList: React.FC<TvShowRelatedListProps> = ({ tvs }) => {

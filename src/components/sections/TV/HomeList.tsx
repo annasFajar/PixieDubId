@@ -10,7 +10,9 @@ import { useQuery } from "@tanstack/react-query";
 import { kebabCase } from "string-ts";
 import { TV } from "tmdb-ts/dist/types";
 
-const TvShowHomeList: React.FC<QueryList<TV>> = ({ query, name, param }) => {
+type TvWithPremium = TV & { is_premium: boolean }
+
+const TvShowHomeList: React.FC<QueryList<TvWithPremium>> = ({ query, name, param }) => {
   const key = kebabCase(name) + "-list";
   const { ref, inViewport } = useInViewport();
   const { data, isPending } = useQuery({

@@ -34,7 +34,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
-  ],
+, "src/utils/supabase/server", "src/utils/supabase/client.ts.backup", "src/api/tmdb"  ],
   "exclude": [
     "node_modules"
   ]

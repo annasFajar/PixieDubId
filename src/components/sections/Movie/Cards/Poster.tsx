@@ -12,8 +12,9 @@ import { Movie } from "tmdb-ts/dist/types";
 import { useLongPress } from "use-long-press";
 import HoverPosterCard from "./Hover";
 
+type MovieWithPremium = Movie & { is_premium: boolean }
 interface MoviePosterCardProps {
-  movie: Movie;
+  movie: MovieWithPremium;
   variant?: "full" | "bordered";
 }
 
@@ -58,6 +59,8 @@ const MoviePosterCard: React.FC<MoviePosterCardProps> = ({ movie, variant = "ful
                   className="absolute-center z-20 text-white"
                 />
               )}
+              <div>
+
               {movie.adult && (
                 <Chip
                   color="danger"
@@ -68,6 +71,27 @@ const MoviePosterCard: React.FC<MoviePosterCardProps> = ({ movie, variant = "ful
                   18+
                 </Chip>
               )}
+              {movie.is_premium && (
+                <Chip
+                  color="warning"
+                  size="sm"
+                  variant="flat"
+                  className="absolute left-30 top-2 z-20"
+                >
+                  Premium
+                </Chip>
+              )}
+              {movie.is_premium == false && (
+                <Chip
+                  color="success"
+                  size="sm"
+                  variant="flat"
+                  className="absolute left-37 top-2 z-20"
+                >
+                  Free
+                </Chip>
+              )}
+              </div>
               <div className="absolute bottom-0 z-2 h-1/2 w-full bg-linear-to-t from-black from-1%"></div>
               <div className="absolute bottom-0 z-3 flex w-full flex-col gap-1 px-4 py-3">
                 <h6 className="truncate text-sm font-semibold">{title}</h6>

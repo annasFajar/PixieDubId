@@ -1,11 +1,10 @@
-import { env } from "@/utils/env";
-import { isEmpty } from "@/utils/helpers";
-import { TMDB } from "tmdb-ts";
+// src/api/tmdb.ts
+import { IS_DEVELOPMENT } from "@/utils/constants";
+import { mockTmdb } from "./custom-tmdb";
+// import { TMDB } from "tmdb-ts";
 
-const token = env.NEXT_PUBLIC_TMDB_ACCESS_TOKEN;
+// const realTmdb = new TMDB(token);
 
-if (isEmpty(token)) {
-  throw new Error("TMDB_ACCESS_TOKEN is not defined");
-}
-
-export const tmdb = new TMDB(token);
+// export const tmdb = IS_DEVELOPMENT ? customTmdb : real
+// ;
+export const tmdb = mockTmdb;

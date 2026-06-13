@@ -74,15 +74,31 @@ const TvShowHoverCard: React.FC<{ id: number; fullWidth?: boolean }> = ({ id, fu
           />
         </div>
         <div className="flex flex-col gap-2 p-4 pt-[40%] *:z-10">
-          <Chip
-            color="warning"
-            size="sm"
-            variant="faded"
-            className="md:text-md text-xs"
-            classNames={{ content: "font-bold" }}
-          >
-            TV
-          </Chip>
+          <div className="flex gap-3">
+            <Chip
+              color="warning"
+              size="sm"
+              variant="faded"
+              className="md:text-md text-xs"
+              classNames={{ content: "font-bold" }}
+            >
+              TV
+            </Chip>
+            <Chip
+              color="primary"
+              size="sm"
+              variant="faded"
+              className="md:text-md text-xs"
+              classNames={{ content: "font-bold" }}
+            >
+              Mixed
+            </Chip>
+            {tv.adult && (
+              <Chip size="sm" color="danger" variant="faded">
+                18+
+              </Chip>
+            )}
+          </div>
           <h4 className="text-xl font-bold">{fullTitle}</h4>
           <div className="md:text-md flex flex-wrap gap-1 text-xs md:gap-2">
             <div className="flex items-center gap-1">

@@ -12,8 +12,10 @@ import { TV } from "tmdb-ts/dist/types";
 import { useLongPress } from "use-long-press";
 import TvShowHoverCard from "./Hover";
 
+type TvShowsWithPremium = TV & { is_premium: boolean }
+
 interface TvShowPosterCardProps {
-  tv: TV;
+  tv: TvShowsWithPremium;
   variant?: "full" | "bordered";
 }
 
@@ -68,6 +70,26 @@ const TvShowPosterCard: React.FC<TvShowPosterCardProps> = ({ tv, variant = "full
                   18+
                 </Chip>
               )}
+              {/* {tv.is_premium && ( */}
+              <Chip
+                color="primary"
+                size="sm"
+                variant="flat"
+                className="absolute left-35.5 top-2 z-20"
+              >
+                Mixed
+              </Chip>
+              {/* )} */}
+              {/* {tv.is_premium == false && (
+                <Chip
+                  color="success"
+                  size="sm"
+                  variant="flat"
+                  className="absolute left-37 top-2 z-20"
+                >
+                  Free
+                </Chip>
+              )} */}
               <div className="absolute bottom-0 z-2 h-1/2 w-full bg-linear-to-t from-black from-1%"></div>
               <div className="absolute bottom-0 z-3 flex w-full flex-col gap-1 px-4 py-3">
                 <h6 className="truncate text-sm font-semibold">{title}</h6>

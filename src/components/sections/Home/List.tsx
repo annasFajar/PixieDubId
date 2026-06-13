@@ -30,8 +30,7 @@ const HomePageList: React.FC = () => {
             />
           }
         >
-          {content === "movie" &&
-            movies.map((movie) => <MovieHomeList key={movie.name} {...movie} />)}
+          {content === "movie" && movies.map((movie) => <MovieHomeList key={movie.name} {...movie} />)}
           {content === "tv" && tvShows.map((tv) => <TvShowHomeList key={tv.name} {...tv} />)}
         </Suspense>
       </div>

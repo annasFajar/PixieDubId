@@ -11,6 +11,9 @@ import { Icon } from "@iconify/react";
 import { useQuery } from "@tanstack/react-query";
 import { Genre } from "tmdb-ts";
 
+// type MovieWithPremium = SavedMovieDetails & { is_premium: boolean }
+
+
 const HoverPosterCard: React.FC<{ id: number; fullWidth?: boolean }> = ({ id, fullWidth }) => {
   const { data: movie, isPending } = useQuery({
     queryFn: () => tmdb.movies.details(id, ["images"]),
@@ -45,6 +48,7 @@ const HoverPosterCard: React.FC<{ id: number; fullWidth?: boolean }> = ({ id, fu
     title: fullTitle,
     vote_average: movie.vote_average,
     saved_date: new Date().toISOString(),
+    is_premium: movie.is_premium
   };
 
   return (
@@ -88,6 +92,16 @@ const HoverPosterCard: React.FC<{ id: number; fullWidth?: boolean }> = ({ id, fu
               {movie.adult && (
                 <Chip size="sm" color="danger" variant="faded">
                   18+
+                </Chip>
+              )}
+              {movie.is_premium && (
+                <Chip size="sm" color="warning" variant="faded">
+                  Premium
+                </Chip>
+              )}
+              {movie.is_premium == false && (
+                <Chip size="sm" color="success" variant="faded">
+                  Free
                 </Chip>
               )}
             </div>

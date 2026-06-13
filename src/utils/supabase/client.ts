@@ -1,10 +1,6 @@
-import { createBrowserClient } from "@supabase/ssr";
-import { env } from "../env";
-import { Database } from "./types";
+// ─── MOCK VERSION — ganti sementara untuk tampilan tanpa Supabase ─── 
+import { createMockSupabaseClient } from "./mock-client";
 
 export function createClient() {
-  return createBrowserClient<Database>(
-    env.NEXT_PUBLIC_SUPABASE_URL,
-    env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-  );
+    return createMockSupabaseClient();
 }

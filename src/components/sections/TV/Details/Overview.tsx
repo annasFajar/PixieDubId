@@ -16,8 +16,9 @@ import SectionTitle from "@/components/ui/other/SectionTitle";
 import Trailer from "@/components/ui/overlay/Trailer";
 import { SavedMovieDetails } from "@/types/movie";
 
+type TvShowDetailsWithPremium = TvShowDetails & { adult: boolean }
 export interface TvShowOverviewSectionProps {
-  tv: AppendToResponse<TvShowDetails, "videos"[], "tvShow">;
+  tv: AppendToResponse<TvShowDetailsWithPremium, "videos"[], "tvShow">;
   onViewEpisodesClick: () => void;
 }
 
@@ -42,7 +43,6 @@ export const TvShowOverviewSection: React.FC<TvShowOverviewSectionProps> = ({
     vote_average: tv.vote_average,
     saved_date: new Date().toISOString(),
   };
-
   useDocumentTitle(`${fullTitle} | ${siteConfig.name}`);
 
   return (
@@ -61,14 +61,30 @@ export const TvShowOverviewSection: React.FC<TvShowOverviewSectionProps> = ({
 
         <div className="flex flex-col gap-8">
           <div id="title" className="flex flex-col gap-1 md:gap-2">
-            <Chip
-              color="warning"
-              variant="faded"
-              className="md:text-md text-xs"
-              classNames={{ content: "font-bold" }}
-            >
-              TV
-            </Chip>
+            <div className="flex gap-3">
+
+              <Chip
+                color="warning"
+                variant="faded"
+                className="md:text-md text-xs"
+                classNames={{ content: "font-bold" }}
+              >
+                TV
+              </Chip>
+              <Chip
+                color="primary"
+                variant="faded"
+                className="md:text-md text-xs"
+                classNames={{ content: "font-bold" }}
+              >
+                Mixed
+              </Chip>
+              {tv.adult && (
+                <Chip color="danger" variant="faded">
+                  18+
+                </Chip>
+              )}
+            </div>
             <h2 className="text-2xl font-black md:text-4xl">{fullTitle}</h2>
             <div className="md:text-md flex flex-wrap gap-1 text-xs md:gap-2">
               <div className="flex items-center gap-1">
