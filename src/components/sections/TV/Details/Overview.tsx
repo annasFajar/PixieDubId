@@ -16,7 +16,7 @@ import SectionTitle from "@/components/ui/other/SectionTitle";
 import Trailer from "@/components/ui/overlay/Trailer";
 import { SavedMovieDetails } from "@/types/movie";
 
-type TvShowDetailsWithPremium = TvShowDetails & { adult: boolean }
+type TvShowDetailsWithPremium = TvShowDetails & { adult: boolean; is_dubbed: boolean }
 export interface TvShowOverviewSectionProps {
   tv: AppendToResponse<TvShowDetailsWithPremium, "videos"[], "tvShow">;
   onViewEpisodesClick: () => void;
@@ -71,14 +71,26 @@ export const TvShowOverviewSection: React.FC<TvShowOverviewSectionProps> = ({
               >
                 TV
               </Chip>
-              <Chip
-                color="primary"
-                variant="faded"
-                className="md:text-md text-xs"
-                classNames={{ content: "font-bold" }}
-              >
-                Mixed
-              </Chip>
+              {tv.is_dubbed && (
+                <Chip 
+                  color="success"
+                  variant="faded"
+                  className="md:text-md text-xs"
+                  classNames={{ content: "font-bold" }}
+                >
+                  Dubbed
+                </Chip>
+              )}
+              {!tv.is_dubbed && (
+                <Chip 
+                  color="default"
+                  variant="faded"
+                  className="md:text-md text-xs"
+                  classNames={{ content: "font-bold" }}
+                >
+                  Sub Only
+                </Chip>
+              )}
               {tv.adult && (
                 <Chip color="danger" variant="faded">
                   18+

@@ -17,8 +17,8 @@ import { Calendar, Clock } from "@/utils/icons";
 import Link from "next/link";
 import { SavedMovieDetails } from "@/types/movie";
 
-type SavedMovieDetailsWithPremium = SavedMovieDetails & { is_premium: boolean }
-type MovieDetailsWithPremium = MovieDetails & { is_premium: boolean }
+type SavedMovieDetailsWithPremium = SavedMovieDetails & { is_dubbed: boolean }
+type MovieDetailsWithPremium = MovieDetails & { is_dubbed: boolean }
 interface OverviewSectionProps {
   movie: AppendToResponse<MovieDetailsWithPremium, "videos"[], "movie">;
 }
@@ -38,7 +38,7 @@ const OverviewSection: React.FC<OverviewSectionProps> = ({ movie }) => {
     title: fullTitle,
     vote_average: movie.vote_average,
     saved_date: new Date().toISOString(),
-    is_premium: movie.is_premium
+    is_dubbed: movie.is_dubbed
   };
 
   useDocumentTitle(`${fullTitle} | ${siteConfig.name}`);
@@ -68,26 +68,26 @@ const OverviewSection: React.FC<OverviewSectionProps> = ({ movie }) => {
               >
                 Movie
               </Chip>
-              {movie.is_premium && (
+              {movie.is_dubbed && (
                 <Chip 
                   // size="sm" 
-                  color="warning" 
+                  color="success" 
                   variant="faded"                
                   className="md:text-md text-xs"
                   classNames={{ content: "font-bold" }}
                   >
-                  Premium
+                  Dubbed
                 </Chip>
               )}
-              {movie.is_premium == false && (
+              {!movie.is_dubbed && (
                 <Chip 
                   // size="sm" 
-                  color="success" 
+                  color="default" 
                   variant="faded"
                   className="md:text-md text-xs"
                   classNames={{ content: "font-bold" }}
                   >
-                  Free
+                  Sub Only
                 </Chip>
               )}
               {movie.adult && (

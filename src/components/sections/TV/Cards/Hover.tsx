@@ -84,15 +84,16 @@ const TvShowHoverCard: React.FC<{ id: number; fullWidth?: boolean }> = ({ id, fu
             >
               TV
             </Chip>
-            <Chip
-              color="primary"
-              size="sm"
-              variant="faded"
-              className="md:text-md text-xs"
-              classNames={{ content: "font-bold" }}
-            >
-              Mixed
-            </Chip>
+              {tv.is_dubbed && (
+                <Chip size="sm" color="success" variant="faded">
+                  Dubbed
+                </Chip>
+              )}
+              {!tv.is_dubbed && (
+                <Chip size="sm" color="default" variant="faded">
+                  Sub Only
+                </Chip>
+              )}
             {tv.adult && (
               <Chip size="sm" color="danger" variant="faded">
                 18+

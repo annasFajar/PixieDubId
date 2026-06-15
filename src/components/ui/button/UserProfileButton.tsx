@@ -74,7 +74,7 @@ const UserProfileButton: React.FC = () => {
           />
         ) : undefined
       }
-      className="min-w-fit"
+      className="min-w-fit hidden"
     >
       {guest ? (
         <User className="text-xl" />

@@ -12,7 +12,7 @@ import { Movie } from "tmdb-ts/dist/types";
 import { useLongPress } from "use-long-press";
 import HoverPosterCard from "./Hover";
 
-type MovieWithPremium = Movie & { is_premium: boolean }
+type MovieWithPremium = Movie & { is_dubbed: boolean }
 interface MoviePosterCardProps {
   movie: MovieWithPremium;
   variant?: "full" | "bordered";
@@ -71,24 +71,24 @@ const MoviePosterCard: React.FC<MoviePosterCardProps> = ({ movie, variant = "ful
                   18+
                 </Chip>
               )}
-              {movie.is_premium && (
-                <Chip
-                  color="warning"
-                  size="sm"
-                  variant="flat"
-                  className="absolute left-30 top-2 z-20"
-                >
-                  Premium
-                </Chip>
-              )}
-              {movie.is_premium == false && (
+              {movie.is_dubbed && (
                 <Chip
                   color="success"
                   size="sm"
                   variant="flat"
-                  className="absolute left-37 top-2 z-20"
+                  className="absolute left-32 top-2 z-20"
                 >
-                  Free
+                  Dubbed
+                </Chip>
+              )}
+              {!movie.is_dubbed && (
+                <Chip
+                  color="default"
+                  size="sm"
+                  variant="flat"
+                  className="absolute left-31 top-2 z-20"
+                >
+                  Sub Only
                 </Chip>
               )}
               </div>

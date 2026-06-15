@@ -50,19 +50,21 @@ import type {
 } from "tmdb-ts";
 
 
-type TvShowsDetailWithPremium = TvShowDetails & { is_premium: boolean } & { adult: boolean}
-type MovieDetailsWithPremium = MovieDetails & { is_premium: boolean }
+type TvShowsDetailWithPremium = TvShowDetails & { is_dubbed: boolean } & { adult: boolean}
+type MovieDetailsWithPremium = MovieDetails & { is_dubbed: boolean }
 
 // ─────────────────────────────────────────────────────────────
 // DUMMY DATA — Movies
 // ─────────────────────────────────────────────────────────────
-type MovieWithPremium = Movie & { is_premium: boolean }
+type MovieCategory = "trending_day" | "trending_week" | "popular" | "now_playing" | "upcoming" | "top_rated";
+type MovieWithPremium = Movie & { is_dubbed: boolean; categories: MovieCategory[] }
 
 const DUMMY_MOVIES: MovieWithPremium[] = [
   {
     id: 550,
     title: "Fight Club",
     adult: true,
+    categories: ["trending_day", "popular"],
     backdrop_path: "/hZkgoQYus5vegHoetLkCJzC6L9K.jpg",
     poster_path: "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
     release_date: "1999-10-15",
@@ -74,11 +76,14 @@ const DUMMY_MOVIES: MovieWithPremium[] = [
     original_language: "en",
     original_title: "Fight Club",
     video: false,
-    is_premium: true,  // ← tambah ini
+    is_dubbed: true,  // ← tambah ini
+    mainSource: "SJ9JqVjAxnY",
+    // subSource: "https://www.youtube.com/watch?v=SJ9JqVjAxnY"
   },
   {
     id: 680,
     title: "Pulp Fiction",
+    categories: ["trending_week", "popular", "top_rated"],
     adult: false,
     backdrop_path: "/6X7Tqa2EoPMjIABEcSMEMhbU2b.jpg",
     poster_path: "/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",
@@ -91,11 +96,13 @@ const DUMMY_MOVIES: MovieWithPremium[] = [
     original_language: "en",
     original_title: "Pulp Fiction",
     video: false,
-    is_premium: true,  // ← tambah ini
+    mainSource: "SJ9JqVjAxnY",
+    is_dubbed: true,  // ← tambah ini
   },
   {
     id: 238,
     title: "The Godfather",
+    categories: ["trending_week", "top_rated"],
     adult: false,
     backdrop_path: "/rSPw7tgCH9c6NqICZef4kZjFOQ5.jpg",
     poster_path: "/3bhkrj58Vtu7enYsLMdL73riFse.jpg",
@@ -108,11 +115,13 @@ const DUMMY_MOVIES: MovieWithPremium[] = [
     original_language: "en",
     original_title: "The Godfather",
     video: false,
-    is_premium: true,  // ← tambah ini
+    mainSource: "SJ9JqVjAxnY",
+    is_dubbed: true,  // ← tambah ini
   },
   {
     id: 603,
     title: "The Matrix",
+    categories: ["now_playing", "popular"],
     adult: true,
     backdrop_path: "/fNG7i7RqMErkcqhohV2a6cV1Ehy.jpg",
     poster_path: "/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
@@ -125,11 +134,13 @@ const DUMMY_MOVIES: MovieWithPremium[] = [
     original_language: "en",
     original_title: "The Matrix",
     video: false,
-    is_premium: true,  // ← tambah ini
+    mainSource: "SJ9JqVjAxnY",
+    is_dubbed: true,  // ← tambah ini
   },
   {
     id: 120,
     title: "The Lord of the Rings: The Fellowship of the Ring",
+    categories: ["trending_day", "now_playing", "top_rated"],
     adult: false,
     backdrop_path: "/pIgZio2HSS6CkLIqnSBObiWRNEV.jpg",
     poster_path: "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
@@ -142,11 +153,13 @@ const DUMMY_MOVIES: MovieWithPremium[] = [
     original_language: "en",
     original_title: "The Lord of the Rings: The Fellowship of the Ring",
     video: false,
-    is_premium: false,  // ← tambah ini
+    mainSource: "SJ9JqVjAxnY",
+    is_dubbed: false,  // ← tambah ini
   },
   {
     id: 278,
     title: "The Shawshank Redemption",
+    categories: ["upcoming", "top_rated"],
     adult: false,
     backdrop_path: "/j9XKiZrVeViAixVRzCta7h1VU9W.jpg",
     poster_path: "/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",
@@ -159,11 +172,13 @@ const DUMMY_MOVIES: MovieWithPremium[] = [
     original_language: "en",
     original_title: "The Shawshank Redemption",
     video: false,
-    is_premium: true,  // ← tambah ini
+    mainSource: "SJ9JqVjAxnY",
+    is_dubbed: true,  // ← tambah ini
   },
   {
     id: 157336,
     title: "Interstellar",
+    categories: ["trending_day", "now_playing", "upcoming"],
     adult: false,
     backdrop_path: "/xu9zaAevzQ5nnrsXN6JcahLnG4i.jpg",
     poster_path: "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
@@ -176,18 +191,21 @@ const DUMMY_MOVIES: MovieWithPremium[] = [
     original_language: "en",
     original_title: "Interstellar",
     video: false,
-    is_premium: true,  // ← tambah ini
+    mainSource: "SJ9JqVjAxnY",
+    is_dubbed: true,  // ← tambah ini
   },
 ];
 
 // ─────────────────────────────────────────────────────────────
 // DUMMY DATA — TV Shows
 // ─────────────────────────────────────────────────────────────
-type TvShowsWithPremium = PopularTvShowResult & { is_premium: boolean } & { adult: boolean}
+type TvCategory = "trending_day" | "trending_week" | "popular" | "on_the_air" | "top_rated";
+type TvShowsWithPremium = PopularTvShowResult & { is_dubbed: boolean; adult: boolean; categories: TvCategory[] }
 const DUMMY_TV_SHOWS: TvShowsWithPremium[] = [
   {
     id: 1396,
     name: "Breaking Bad",
+    categories: ["trending_day", "popular", "top_rated"],
     adult: true,
     backdrop_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",
     poster_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",
@@ -200,11 +218,12 @@ const DUMMY_TV_SHOWS: TvShowsWithPremium[] = [
     original_language: "en",
     original_name: "Breaking Bad",
     origin_country: ["US"],
-    is_premium: true,  // ← tambah ini
+    is_dubbed: true,  // ← tambah ini
   },
   {
     id: 1399,
     name: "Game of Thrones",
+    categories: ["trending_day", "popular"],
     adult: false,
     backdrop_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg",
     poster_path: "/u3bZgnGQ9T01sKnFLRpnxXRrFT2.jpg",
@@ -217,11 +236,12 @@ const DUMMY_TV_SHOWS: TvShowsWithPremium[] = [
     original_language: "en",
     original_name: "Game of Thrones",
     origin_country: ["US"],
-    is_premium: true,  // ← tambah ini
+    is_dubbed: true,  // ← tambah ini
   },
   {
     id: 1668,
     name: "Friends",
+    categories: ["trending_week", "on_the_air", "top_rated"],
     adult: false,
     backdrop_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg",
     poster_path: "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
@@ -234,11 +254,12 @@ const DUMMY_TV_SHOWS: TvShowsWithPremium[] = [
     original_language: "en",
     original_name: "Friends",
     origin_country: ["US"],
-    is_premium: true,  // ← tambah ini
+    is_dubbed: true,  // ← tambah ini
   },
   {
     id: 94997,
     name: "House of the Dragon",
+    categories: ["trending_week", "on_the_air"],
     adult: false,
     backdrop_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg",
     poster_path: "/1X4h40fcB4WWUmIBK0auT4zRBAV.jpg",
@@ -251,7 +272,7 @@ const DUMMY_TV_SHOWS: TvShowsWithPremium[] = [
     original_language: "en",
     original_name: "House of the Dragon",
     origin_country: ["US"],
-    is_premium: false,  // ← tambah ini
+    is_dubbed: false,  // ← tambah ini
   },
 ];
 
@@ -479,7 +500,7 @@ const MOVIE_CREDITS_DATA: Record<number, { cast: Cast[]; crew: Crew[] }> = {
 };
 
 // ─── Video/Stream URL per Movie ───────────────────────────────
-const MOVIE_STREAM_URLS: Record<number, string> = {
+export const MOVIE_STREAM_URLS: Record<number, string> = {
   550:    "https://www.youtube.com/watch?v=SUXWAEX2jlg", // Fight Club
   680:    "https://www.youtube.com/watch?v=s7EdQ4FqbhY", // Pulp Fiction
   238:    "https://www.youtube.com/watch?v=sY1S34973zA", // The Godfather
@@ -565,6 +586,13 @@ function makeAppendFields(movie: Movie) {
 //   },
 // };
 
+export const TV_STREAM_URLS: Record<number, string> = {
+  1396:  "https://www.youtube.com/watch?v=HhesaQXLuRY", // Breaking Bad
+  1399:  "https://www.youtube.com/watch?v=KPLWWIOCOOQ", // Game of Thrones
+  1668:  "https://www.youtube.com/watch?v=jdaaBwGvFf4", // Friends
+  94997: "https://www.youtube.com/watch?v=DotnJ7tTA34", // House of the Dragon
+};
+
 // HAPUS TV_APPEND_FIELDS global, ganti dengan fungsi:
 function makeTvAppendFields(tv: PopularTvShowResult) {
   const tvAppend = makeAppendFields(tv as unknown as Movie);
@@ -628,7 +656,9 @@ function makeTvAppendFields(tv: PopularTvShowResult) {
 
 const makeTvShowDetails = (tv: PopularTvShowResult): TvShowsDetailWithPremium => {
   const meta = TV_SEASON_META[tv.id];
+  const dubbed = DUMMY_TV_SHOWS.find(t => t.id === Number(tv.id))?.is_dubbed ?? false; // ← tambah
   return {
+    is_dubbed: dubbed, 
     // ... semua field yang sudah ada ...
     number_of_seasons: meta?.seasons ?? 2,
     number_of_episodes: meta?.episodes ?? 10,
@@ -676,7 +706,7 @@ const makeTvShowDetails = (tv: PopularTvShowResult): TvShowsDetailWithPremium =>
 // ─────────────────────────────────────────────────────────────
 // DUMMY DATA — SeasonDetails (untuk tvShows.season)
 // ─────────────────────────────────────────────────────────────
-type EpisodeWithPremium = Episode & { is_premium: boolean }
+type EpisodeWithPremium = Episode & { is_dubbed: boolean }
 
 // const DUMMY_EPISODES: EpisodeWithPremium[] = [
 //   {
@@ -694,7 +724,7 @@ type EpisodeWithPremium = Episode & { is_premium: boolean }
 //     crew: [],
 //     guest_stars: [],
 //     production_code: "",
-//     is_premium: false,
+//     is_dubbed: false,
 //   },
 //   {
 //     id: 62086,
@@ -711,7 +741,7 @@ type EpisodeWithPremium = Episode & { is_premium: boolean }
 //     crew: [],
 //     guest_stars: [],
 //     production_code: "",
-//     is_premium: true,
+//     is_dubbed: true,
 //   },
 //   {
 //     id: 62087,
@@ -728,7 +758,7 @@ type EpisodeWithPremium = Episode & { is_premium: boolean }
 //     crew: [],
 //     guest_stars: [],
 //     production_code: "",
-//     is_premium: true,
+//     is_dubbed: true,
 //   },
 //   {
 //     id: 6208,
@@ -745,7 +775,7 @@ type EpisodeWithPremium = Episode & { is_premium: boolean }
 //     crew: [],
 //     guest_stars: [],
 //     production_code: "",
-//     is_premium: false,
+//     is_dubbed: false,
 //   },
 //   {
 //     id: 6287,
@@ -762,7 +792,7 @@ type EpisodeWithPremium = Episode & { is_premium: boolean }
 //     crew: [],
 //     guest_stars: [],
 //     production_code: "",
-//     is_premium: true,
+//     is_dubbed: true,
 //   },
 // ];
 
@@ -783,54 +813,54 @@ const TV_EPISODES_DATA: Record<number, Record<number, EpisodeWithPremium[]>> = {
   // Breaking Bad (id: 1396)
   1396: {
     1: [
-      { id: 62085, name: "Pilot", overview: "Walter White, a struggling chemistry teacher, is diagnosed with cancer.", episode_number: 1, season_number: 1, air_date: "2008-01-20", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 7.7, vote_count: 1234, runtime: 58, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 62086, name: "Cat's in the Bag", overview: "Walt and Jesse attempt to tie up loose ends.", episode_number: 2, season_number: 1, air_date: "2008-01-27", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 7.9, vote_count: 1100, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_premium: true },
-      { id: 62087, name: "And the Bag's in the River", overview: "Walter fights with his new partner.", episode_number: 3, season_number: 1, air_date: "2008-02-10", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 8.2, vote_count: 1050, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_premium: true },
-      { id: 62088, name: "Cancer Man", overview: "Walt tells his family about his cancer diagnosis.", episode_number: 4, season_number: 1, air_date: "2008-02-17", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 7.8, vote_count: 980, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_premium: false },
+      { id: 62085, name: "Pilot", overview: "Walter White, a struggling chemistry teacher, is diagnosed with cancer.", episode_number: 1, season_number: 1, air_date: "2008-01-20", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 7.7, vote_count: 1234, runtime: 58, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 62086, name: "Cat's in the Bag", overview: "Walt and Jesse attempt to tie up loose ends.", episode_number: 2, season_number: 1, air_date: "2008-01-27", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 7.9, vote_count: 1100, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
+      { id: 62087, name: "And the Bag's in the River", overview: "Walter fights with his new partner.", episode_number: 3, season_number: 1, air_date: "2008-02-10", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 8.2, vote_count: 1050, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
+      { id: 62088, name: "Cancer Man", overview: "Walt tells his family about his cancer diagnosis.", episode_number: 4, season_number: 1, air_date: "2008-02-17", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 7.8, vote_count: 980, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
     ],
     2: [
-      { id: 62100, name: "Seven Thirty-Seven", overview: "Walt and Jesse must deal with the consequences of their actions.", episode_number: 1, season_number: 2, air_date: "2009-03-08", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 8.1, vote_count: 1200, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 62101, name: "Grilled", overview: "Walt and Jesse are held captive by Tuco.", episode_number: 2, season_number: 2, air_date: "2009-03-15", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 8.8, vote_count: 1400, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_premium: true },
-      { id: 62102, name: "Bit by a Dead Bee", overview: "Walt hatches an escape plan while Jesse recovers.", episode_number: 3, season_number: 2, air_date: "2009-03-22", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 8.0, vote_count: 1050, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_premium: true },
+      { id: 62100, name: "Seven Thirty-Seven", overview: "Walt and Jesse must deal with the consequences of their actions.", episode_number: 1, season_number: 2, air_date: "2009-03-08", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 8.1, vote_count: 1200, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 62101, name: "Grilled", overview: "Walt and Jesse are held captive by Tuco.", episode_number: 2, season_number: 2, air_date: "2009-03-15", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 8.8, vote_count: 1400, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
+      { id: 62102, name: "Bit by a Dead Bee", overview: "Walt hatches an escape plan while Jesse recovers.", episode_number: 3, season_number: 2, air_date: "2009-03-22", still_path: "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg", vote_average: 8.0, vote_count: 1050, runtime: 48, show_id: 1396, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
     ],
   },
 
   // Game of Thrones (id: 1399)
   1399: {
     1: [
-      { id: 63056, name: "Winter Is Coming", overview: "Jon Arryn, the Hand of the King, is dead. King Robert Baratheon asks Lord Eddard Stark to be the new Hand.", episode_number: 1, season_number: 1, air_date: "2011-04-17", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 9.0, vote_count: 5000, runtime: 62, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 63057, name: "The Kingsroad", overview: "The royal party travels south. Ned must make a decision about his daughters.", episode_number: 2, season_number: 1, air_date: "2011-04-24", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.8, vote_count: 4200, runtime: 56, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_premium: true },
-      { id: 63058, name: "Lord Snow", overview: "Ned gets used to his new role in King's Landing.", episode_number: 3, season_number: 1, air_date: "2011-05-01", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.7, vote_count: 3900, runtime: 58, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_premium: true },
+      { id: 63056, name: "Winter Is Coming", overview: "Jon Arryn, the Hand of the King, is dead. King Robert Baratheon asks Lord Eddard Stark to be the new Hand.", episode_number: 1, season_number: 1, air_date: "2011-04-17", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 9.0, vote_count: 5000, runtime: 62, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 63057, name: "The Kingsroad", overview: "The royal party travels south. Ned must make a decision about his daughters.", episode_number: 2, season_number: 1, air_date: "2011-04-24", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.8, vote_count: 4200, runtime: 56, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
+      { id: 63058, name: "Lord Snow", overview: "Ned gets used to his new role in King's Landing.", episode_number: 3, season_number: 1, air_date: "2011-05-01", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.7, vote_count: 3900, runtime: 58, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
     ],
     2: [
-      { id: 63100, name: "The North Remembers", overview: "The War of the Five Kings begins.", episode_number: 1, season_number: 2, air_date: "2012-04-01", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.9, vote_count: 4500, runtime: 60, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 63101, name: "The Night Lands", overview: "Stannis plots an assault. Jon Snow faces a harsh reality.", episode_number: 2, season_number: 2, air_date: "2012-04-08", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.5, vote_count: 3800, runtime: 54, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_premium: true },
+      { id: 63100, name: "The North Remembers", overview: "The War of the Five Kings begins.", episode_number: 1, season_number: 2, air_date: "2012-04-01", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.9, vote_count: 4500, runtime: 60, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 63101, name: "The Night Lands", overview: "Stannis plots an assault. Jon Snow faces a harsh reality.", episode_number: 2, season_number: 2, air_date: "2012-04-08", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.5, vote_count: 3800, runtime: 54, show_id: 1399, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
     ],
   },
 
   // Friends (id: 1668)
   1668: {
     1: [
-      { id: 70286, name: "The One Where Monica Gets a Roommate", overview: "Monica's old friend Rachel moves in after leaving her fiancé at the altar.", episode_number: 1, season_number: 1, air_date: "1994-09-22", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 8.3, vote_count: 2000, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 70287, name: "The One with the Sonogram at the End", overview: "Ross learns that his ex-wife is pregnant. Monica panics when her parents come to dinner.", episode_number: 2, season_number: 1, air_date: "1994-09-29", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 8.1, vote_count: 1800, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 70288, name: "The One with the Thumb", overview: "Monica dates a man everyone likes except her. Chandler starts smoking again.", episode_number: 3, season_number: 1, air_date: "1994-10-06", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 7.9, vote_count: 1500, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_premium: true },
+      { id: 70286, name: "The One Where Monica Gets a Roommate", overview: "Monica's old friend Rachel moves in after leaving her fiancé at the altar.", episode_number: 1, season_number: 1, air_date: "1994-09-22", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 8.3, vote_count: 2000, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 70287, name: "The One with the Sonogram at the End", overview: "Ross learns that his ex-wife is pregnant. Monica panics when her parents come to dinner.", episode_number: 2, season_number: 1, air_date: "1994-09-29", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 8.1, vote_count: 1800, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 70288, name: "The One with the Thumb", overview: "Monica dates a man everyone likes except her. Chandler starts smoking again.", episode_number: 3, season_number: 1, air_date: "1994-10-06", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 7.9, vote_count: 1500, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
     ],
     2: [
-      { id: 70350, name: "The One with Ross's New Girlfriend", overview: "Ross comes back from China with a new girlfriend.", episode_number: 1, season_number: 2, air_date: "1995-09-21", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 8.4, vote_count: 1700, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 70351, name: "The One with the Breast Milk", overview: "Carol breast-feeds at a restaurant. Julie and Rachel compete for Ross.", episode_number: 2, season_number: 2, air_date: "1995-09-28", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 8.0, vote_count: 1400, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_premium: true },
+      { id: 70350, name: "The One with Ross's New Girlfriend", overview: "Ross comes back from China with a new girlfriend.", episode_number: 1, season_number: 2, air_date: "1995-09-21", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 8.4, vote_count: 1700, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 70351, name: "The One with the Breast Milk", overview: "Carol breast-feeds at a restaurant. Julie and Rachel compete for Ross.", episode_number: 2, season_number: 2, air_date: "1995-09-28", still_path: "/b4payKMrCdJiRivMBlMBpLKFOhD.jpg", vote_average: 8.0, vote_count: 1400, runtime: 22, show_id: 1668, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
     ],
   },
 
   // House of the Dragon (id: 94997)
   94997: {
     1: [
-      { id: 181806, name: "The Heirs of the Dragon", overview: "King Viserys hosts a tournament to celebrate the birth of his heir.", episode_number: 1, season_number: 1, air_date: "2022-08-21", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.7, vote_count: 3500, runtime: 66, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 181807, name: "The Rogue Prince", overview: "Princess Rhaenyra tries to find a match. A Targaryen rogue returns.", episode_number: 2, season_number: 1, air_date: "2022-08-28", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.5, vote_count: 3100, runtime: 60, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_premium: true },
-      { id: 181808, name: "Second of His Name", overview: "Daemon and the Sea Snake fight for the Stepstones. Viserys faces pressure.", episode_number: 3, season_number: 1, air_date: "2022-09-04", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.8, vote_count: 3200, runtime: 64, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_premium: true },
+      { id: 181806, name: "The Heirs of the Dragon", overview: "King Viserys hosts a tournament to celebrate the birth of his heir.", episode_number: 1, season_number: 1, air_date: "2022-08-21", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.7, vote_count: 3500, runtime: 66, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 181807, name: "The Rogue Prince", overview: "Princess Rhaenyra tries to find a match. A Targaryen rogue returns.", episode_number: 2, season_number: 1, air_date: "2022-08-28", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.5, vote_count: 3100, runtime: 60, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
+      { id: 181808, name: "Second of His Name", overview: "Daemon and the Sea Snake fight for the Stepstones. Viserys faces pressure.", episode_number: 3, season_number: 1, air_date: "2022-09-04", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.8, vote_count: 3200, runtime: 64, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
     ],
     2: [
-      { id: 181900, name: "A Son for a Son", overview: "Daemon and Rhaenyra deal with the fallout of their son's death.", episode_number: 1, season_number: 2, air_date: "2024-06-16", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.9, vote_count: 2800, runtime: 58, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_premium: false },
-      { id: 181901, name: "Rhaenyra the Cruel", overview: "Rhaenyra struggles to respond to the assassination.", episode_number: 2, season_number: 2, air_date: "2024-06-23", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.6, vote_count: 2500, runtime: 55, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_premium: true },
+      { id: 181900, name: "A Son for a Son", overview: "Daemon and Rhaenyra deal with the fallout of their son's death.", episode_number: 1, season_number: 2, air_date: "2024-06-16", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.9, vote_count: 2800, runtime: 58, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_dubbed: false },
+      { id: 181901, name: "Rhaenyra the Cruel", overview: "Rhaenyra struggles to respond to the assassination.", episode_number: 2, season_number: 2, air_date: "2024-06-23", still_path: "/suopoADq0k8YZr4dQXcU6pToj6s.jpg", vote_average: 8.6, vote_count: 2500, runtime: 55, show_id: 94997, crew: [], guest_stars: [], production_code: "", is_dubbed: true },
     ],
   },
 };
@@ -987,6 +1017,16 @@ function makePage<T>(allResults: T[], page = 1, pageSize = 20) {
   return { page, results, total_results: total, total_pages: totalPages };
 }
 
+//helper filter berdasarkan kategori di home
+function moviesByCategory(category: MovieCategory) {
+  return DUMMY_MOVIES.filter(m => m.categories.includes(category));
+}
+
+function tvByCategory(category: TvCategory) {
+  return DUMMY_TV_SHOWS.filter(t => t.categories.includes(category));
+}
+
+
 // Cari movie by id, fallback ke movie pertama
 function findMovie(id: number | string): Movie {
   return DUMMY_MOVIES.find((m) => m.id === Number(id)) ?? DUMMY_MOVIES[0];
@@ -1039,12 +1079,14 @@ export const mockTmdb = {
     //   return { ...base, ...APPEND_FIELDS } as unknown as AppendToResponse<MovieDetailsWithPremium, T, "movie">;
     // },
     details: async <T extends AppendToResponseMovieKey[]>(
-        id: number,
-        _appendToResponse?: T
-      ): Promise<AppendToResponse<MovieDetailsWithPremium, T, "movie">> => {
+      id: number,
+      _appendToResponse?: T
+    ): Promise<AppendToResponse<MovieDetailsWithPremium, T, "movie">> => {
+        
         const movie = findMovie(id);
         const base = makeMovieDetails(movie);
         const appendFields = makeAppendFields(movie); // ← pakai fungsi, bukan konstanta
+        
         return { ...base, ...appendFields } as unknown as AppendToResponse<MovieDetailsWithPremium, T, "movie">;
       },
       
@@ -1053,21 +1095,10 @@ export const mockTmdb = {
     //     return MOVIE_STREAM_URLS[Number(id)] ?? "https://www.youtube.com/watch?v=SUXWAEX2jlg";
     // },
 
-    popular: async ({ page = 1 }: { page?: number; language?: string; region?: string } = {}): Promise<PopularMovies> =>
-      makePage(DUMMY_MOVIES, page),
-
-    nowPlaying: async ({ page = 1 }: { page?: number; language?: string; region?: string } = {}): Promise<MoviesPlayingNow> => ({
-      ...makePage(DUMMY_MOVIES, page),
-      dates: DATES_NOW_PLAYING,
-    }),
-
-    upcoming: async ({ page = 1 }: { page?: number; language?: string; region?: string } = {}): Promise<UpcomingMovies> => ({
-      ...makePage(DUMMY_MOVIES, page),
-      dates: DATES_UPCOMING,
-    }),
-
-    topRated: async ({ page = 1 }: { page?: number; language?: string; region?: string } = {}): Promise<TopRatedMovies> =>
-      makePage(DUMMY_MOVIES, page),
+    popular:    async ({ page = 1 } = {}) => makePage(moviesByCategory("popular"), page),
+    nowPlaying: async ({ page = 1 } = {}) => ({ ...makePage(moviesByCategory("now_playing"), page), dates: DATES_NOW_PLAYING }),
+    upcoming:   async ({ page = 1 } = {}) => ({ ...makePage(moviesByCategory("upcoming"), page), dates: DATES_UPCOMING }),
+    topRated:   async ({ page = 1 } = {}) => makePage(moviesByCategory("top_rated"), page),
   },
   
 
@@ -1076,14 +1107,15 @@ export const mockTmdb = {
     // tmdb.tvShows.details(id) → TvShowsDetailWithPremium
     // tmdb.tvShows.details(id, ['credits','images',...]) → AppendToResponse<TvShowsDetailWithPremium, ...>
     details: async <T extends AppendToResponseTvKey[]>(
-        id: number,
-        _appendToResponse?: T
-      ): Promise<AppendToResponse<TvShowsDetailWithPremium, T, "tvShow">> => {
-          const tv = findTv(id);
-          const base = makeTvShowDetails(tv);
-          const appendFields = makeTvAppendFields(tv); // ← per TV show
-          return { ...base, ...appendFields } as unknown as AppendToResponse<TvShowsDetailWithPremium, T, "tvShow">;
-      },
+      id: number,
+      _appendToResponse?: T
+    ): Promise<AppendToResponse<TvShowsDetailWithPremium, T, "tvShow">> => {
+      const tv = findTv(id);
+      const base = makeTvShowDetails(tv);
+      const appendFields = makeTvAppendFields(tv); // ← per TV show
+      
+      return { ...base, ...appendFields } as unknown as AppendToResponse<TvShowsDetailWithPremium, T, "tvShow">;
+    },
 
     // tmdb.tvShows.season(id, seasonNumber) → SeasonDetails
     // season: async (id: number, seasonNumber: number): Promise<SeasonDetails> =>
@@ -1091,28 +1123,23 @@ export const mockTmdb = {
     season: async (id: number, seasonNumber: number): Promise<SeasonDetails> =>
       makeSeason(id, seasonNumber), // id sekarang diteruskan dengan benar
 
-    popular: async ({ page = 1 }: { page?: number; language?: string } = {}): Promise<PopularTvShows> =>
-      makePage(DUMMY_TV_SHOWS, page),
-
-    onTheAir: async ({ page = 1 }: { page?: number; language?: string } = {}): Promise<OnTheAir> => ({
-      ...makePage(DUMMY_TV_SHOWS as OnTheAirResult[], page),
-      dates: DATES_ON_AIR,
-    }),
-
-    topRated: async ({ page = 1 }: { page?: number; language?: string } = {}): Promise<TopRatedTvShows> =>
-      makePage(DUMMY_TV_SHOWS as TopRatedTvShowResult[], page),
+    popular:  async ({ page = 1 } = {}) => makePage(tvByCategory("popular"), page),
+    onTheAir: async ({ page = 1 } = {}) => ({ ...makePage(tvByCategory("on_the_air"), page), dates: DATES_ON_AIR }),
+    topRated: async ({ page = 1 } = {}) => makePage(tvByCategory("top_rated"), page),
   },
 
   // ── trending ─────────────────────────────────────────────────
   trending: {
-    trending: async <T extends TrendingMediaType>(
-      mediaType: T,
-      _timeWindow: "day" | "week",
-      { page = 1 }: { page?: number; language?: string } = {}
-    ): Promise<TrendingResults<T>> => {
-      if (mediaType === "movie") return makePage(TRENDING_MOVIES, page) as unknown as TrendingResults<T>;
-      if (mediaType === "tv")    return makePage(TRENDING_TV, page) as unknown as TrendingResults<T>;
-      return makePage([...TRENDING_MOVIES, ...TRENDING_TV], page) as unknown as TrendingResults<T>;
+    trending: async (mediaType, _timeWindow, { page = 1 } = {}) => {
+      if (mediaType === "movie") {
+        const cat = _timeWindow === "day" ? "trending_day" : "trending_week";
+        return makePage(moviesByCategory(cat).map(m => ({ ...m, media_type: "movie" as const })), page);
+      }
+      if (mediaType === "tv") {
+        const cat = _timeWindow === "day" ? "trending_day" : "trending_week";
+        return makePage(tvByCategory(cat).map(t => ({ ...t, media_type: "tv" as const })), page);
+      }
+      return makePage([...TRENDING_MOVIES, ...TRENDING_TV], page);
     },
   },
 

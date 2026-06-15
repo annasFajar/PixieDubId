@@ -4,13 +4,15 @@ import useBreakpoints from "@/hooks/useBreakpoints";
 import { cn } from "@/utils/helpers";
 import { mutateMovieTitle } from "@/utils/movies";
 import { getMoviePlayers } from "@/utils/players";
-import { Card, Skeleton } from "@heroui/react";
+import { Button, Card, Skeleton, Spinner } from "@heroui/react";
 import { useDisclosure, useDocumentTitle, useIdle, useLocalStorage } from "@mantine/hooks";
 import dynamic from "next/dynamic";
 import { parseAsInteger, useQueryState } from "nuqs";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MovieDetails } from "tmdb-ts/dist/types/movies";
 import { usePlayerEvents } from "@/hooks/usePlayerEvents";
+import { Youtube } from "@/utils/icons";
+import useEmbedCheck from "@/hooks/useEmbedCheck";
 const AdsWarning = dynamic(() => import("@/components/ui/overlay/AdsWarning"));
 const MoviePlayerHeader = dynamic(() => import("./Header"));
 const MoviePlayerSourceSelection = dynamic(() => import("./SourceSelection"));
@@ -41,6 +43,8 @@ const MoviePlayer: React.FC<MoviePlayerProps> = ({ movie, startAt }) => {
 
   const PLAYER = useMemo(() => players[selectedSource] || players[0], [players, selectedSource]);
 
+  const { embedAllowed, isPending: isCheckingEmbed } = useEmbedCheck(movie.mainSource);
+  // const embedAllowed = useEmbedCheck(movie.mainSource);
   return (
     <>
       <AdsWarning />
@@ -54,24 +58,47 @@ const MoviePlayer: React.FC<MoviePlayerProps> = ({ movie, startAt }) => {
         />
         <Card shadow="md" radius="none" className="relative h-screen">
           <Skeleton className="absolute h-full w-full" />
-          {seen && (
-            <iframe
-              allowFullScreen
-              key={PLAYER.title}
-              src={PLAYER.source}
-              className={cn("z-10 h-full", { "pointer-events-none": idle && !mobile })}
-            />
-          )}
+            {seen && (
+              isCheckingEmbed ? (
+                // Loading — cek dulu
+                <div className="z-10 flex h-full items-center justify-center">
+                  <Spinner size="lg" />
+                </div>
+              ) : embedAllowed ? (
+                <iframe
+                  allowFullScreen
+                  key={movie.id}
+                  src={`https://www.youtube.com/embed/${movie.mainSource}`}
+                  className={cn("z-10 h-full w-full", { "pointer-events-none": idle && !mobile })}
+                />
+              ) : (
+                <div className="z-10 flex h-full flex-col items-center justify-center gap-4">
+                  <p className="text-foreground-500 text-sm">Video tidak tersedia untuk ditonton di sini.</p>
+                  <Button
+                    as="a"
+                    href={`https://www.youtube.com/watch?v=${movie.mainSource}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    color="danger"
+                    variant="shadow"
+                    startContent={<Youtube size={20} />}
+                  >
+                    Tonton di YouTube
+                  </Button>
+                </div>
+              )
+            )}
         </Card>
       </div>
 
-      <MoviePlayerSourceSelection
+      {/* <MoviePlayerSourceSelection
         opened={opened}
         onClose={handlers.close}
         players={players}
         selectedSource={selectedSource}
         setSelectedSource={setSelectedSource}
-      />
+        
+      /> */}
     </>
   );
 };

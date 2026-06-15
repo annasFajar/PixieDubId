@@ -10,7 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { kebabCase } from "string-ts";
 import { TV } from "tmdb-ts/dist/types";
 
-type TvWithPremium = TV & { is_premium: boolean }
+type TvWithPremium = TV & { is_dubbed: boolean }
 
 const TvShowHomeList: React.FC<QueryList<TvWithPremium>> = ({ query, name, param }) => {
   const key = kebabCase(name) + "-list";

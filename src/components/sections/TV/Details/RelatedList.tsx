@@ -2,7 +2,7 @@ import Carousel from "@/components/ui/wrapper/Carousel";
 import { TV } from "tmdb-ts/dist/types";
 import TvShowPosterCard from "../Cards/Poster";
 
-type TvWithPremium = TV & { is_premium: boolean }
+type TvWithPremium = TV & { is_dubbed: boolean }
 interface TvShowRelatedListProps {
   tvs: TvWithPremium[];
 }

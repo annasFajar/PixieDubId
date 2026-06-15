@@ -9,7 +9,7 @@ import Link from "next/link";
 import { memo } from "react";
 import { Episode } from "tmdb-ts/dist/types/tv-episode";
 
-type EpisodeWithPremium = Episode & { is_premium: boolean }
+type EpisodeWithPremium = Episode & { is_dubbed: boolean }
 interface TvShowEpisodesSelectionProps {
   id: number;
   seasonNumber: number;
@@ -145,14 +145,24 @@ export const EpisodeListCard: React.FC<EpisodeCardProps> = ({
         >
           {episode.episode_number}
         </Chip>
-          {episode.is_premium && 
+          {episode.is_dubbed && 
             <Chip
               size="sm"
-              color="warning"
+              color="success"
               className="absolute top-2 left-2 z-20 min-w-9 text-center  "
               variant="faded"
             >
-              premium
+              Dubbed
+            </Chip>
+          }
+          {!episode.is_dubbed && 
+            <Chip
+              size="sm"
+              color="default"
+              className="absolute top-2 left-2 z-20 min-w-9 text-center  "
+              variant="faded"
+            >
+              Sub Only
             </Chip>
           }
       </div>
@@ -228,14 +238,24 @@ const EpisodeGridCard: React.FC<EpisodeCardProps> = ({ episode, id }) => {
           >
             {episode.episode_number}
           </Chip>
-          {episode.is_premium && 
+          {episode.is_dubbed && 
             <Chip
               size="sm"
-              color="warning"
+              color="success"
               className="absolute top-2 left-2 z-20 min-w-9 text-center  "
               variant="faded"
             >
-              premium
+              Dubbed
+            </Chip>
+          }
+          {!episode.is_dubbed && 
+            <Chip
+              size="sm"
+              color="default"
+              className="absolute top-2 left-2 z-20 min-w-9 text-center  "
+              variant="faded"
+            >
+              Sub Only
             </Chip>
           }
         </div>
